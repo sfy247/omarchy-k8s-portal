@@ -563,3 +563,33 @@ def migrations():
     d.text(20, 220, "the sync stops, the running version stays,", size=11, anchor="start", halo=False)
     d.text(20, 238, "and Operate shows Migrate: Failed with the error.", size=11, anchor="start", halo=False)
     return d
+
+
+# ---------------------------------------------------------------- 14 public access
+@reg("public-access", "The only way in from the internet. Cloudflare Access checks who you are before anything reaches the lab; the tunnel is dialled out from inside each cluster, so no port is open at home; the connector can only talk to the gateway's public listener, which only it can reach.")
+def public_access():
+    d = D("pa", 960, 330, "Named people sign in at Cloudflare Access; Cloudflare's edge forwards through tunnels dialled out from each cluster to the gateway's public listener, which serves the portal and Grafana on the hub and apps on dev; nothing else is published")
+    d.box(20, 130, 130, 56, "named people", "any browser")
+    d.group(180, 20, 240, 280, "Cloudflare")
+    d.box(200, 60, 200, 56, "Cloudflare Access", "email code · allow list", accent=True)
+    d.box(200, 200, 200, 60, "Cloudflare edge", "DNS · TLS · tunnels")
+    d.group(470, 20, 480, 135, "hub cluster")
+    d.box(490, 60, 130, 56, "cloudflared", "dials out only", accent=True)
+    d.box(650, 60, 120, 56, "gateway", "public :8443")
+    d.box(800, 40, 140, 40, "portal")
+    d.box(800, 96, 140, 40, "Grafana")
+    d.group(470, 180, 480, 120, "dev cluster")
+    d.box(490, 220, 130, 56, "cloudflared", "dials out only", accent=True)
+    d.box(650, 220, 120, 56, "gateway", "public :8443")
+    d.box(800, 220, 140, 56, "your apps", "<app>-dev.<domain>")
+    d.arrow([(150, 150), (165, 150), (165, 88), (198, 88)], "1 · sign in", (165, 120), accent=True)
+    d.arrow([(300, 116), (300, 198)], "2 · allowed", (300, 160), accent=True)
+    d.arrow([(400, 215), (445, 215), (445, 88), (488, 88)], "3 · tunnel", (453, 172), accent=True, anchor="start")
+    d.arrow([(400, 248), (488, 248)], accent=True)
+    d.arrow([(620, 88), (648, 88)])
+    d.arrow([(620, 248), (648, 248)])
+    d.arrow([(770, 80), (785, 80), (785, 60), (798, 60)])
+    d.arrow([(770, 96), (785, 96), (785, 116), (798, 116)])
+    d.arrow([(770, 248), (798, 248)])
+    d.text(20, 320, "Not published: Argo CD · Prometheus · Loki · databases · Kubernetes APIs", anchor="start")
+    return d

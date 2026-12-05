@@ -39,6 +39,30 @@ describe('targetOf', () => {
     });
   });
 
+  it('links to the public hostname when the app has one', () => {
+    const a = app(
+      { environment: 'dev', 'app.kubernetes.io/part-of': 'hello-world' },
+      'python',
+    );
+    a.spec.source!.helm!.parameters!.push({
+      name: 'route.publicHostname',
+      value: 'python-dev.example.com',
+    });
+    expect(targetOf(a)?.hostname).toBe('python-dev.example.com');
+  });
+
+  it('keeps the lab hostname when the public one is empty', () => {
+    const a = app(
+      { environment: 'dev', 'app.kubernetes.io/part-of': 'hello-world' },
+      'python',
+    );
+    a.spec.source!.helm!.parameters!.push({
+      name: 'route.publicHostname',
+      value: '',
+    });
+    expect(targetOf(a)?.hostname).toBe('python.dev.example');
+  });
+
   it('ignores platform apps (no environment or release)', () => {
     expect(
       targetOf(app({ 'app.kubernetes.io/part-of': 'cluster-addons' }, 'x')),

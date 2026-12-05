@@ -34,6 +34,7 @@ nav:
       - CI/CD and delivery: 11 CI-CD and Delivery.md
       - Golden paths and templates: 12 Golden Paths and Templates.md
       - Databases: 13 Databases.md
+      - Public access: 14 Public Access.md
 exclude_docs: |
   _diagram-src/
   .obsidian/

@@ -41,6 +41,9 @@ type Target = {
   hostname?: string;
 };
 
+const param = (app: ArgoApp, name: string) =>
+  app.spec.source?.helm?.parameters?.find(p => p.name === name)?.value;
+
 export function targetOf(app: ArgoApp): Target | undefined {
   const name = app.spec.source?.helm?.releaseName;
   const environment = app.metadata.labels?.environment;
@@ -54,9 +57,10 @@ export function targetOf(app: ArgoApp): Target | undefined {
     name,
     cluster: app.spec.destination.name ?? environment,
     namespace: app.spec.destination.namespace ?? group,
-    hostname: app.spec.source?.helm?.parameters?.find(
-      p => p.name === 'route.hostname',
-    )?.value,
+    // The public name (Cloudflare tunnel) when the lab has one: it works for
+    // everyone, not just on the lab machine
+    hostname:
+      param(app, 'route.publicHostname') || param(app, 'route.hostname'),
   };
 }
 
