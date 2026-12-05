@@ -19,7 +19,7 @@ Back to [Home](index.md). Run `make` targets from `~/Documents/k8s-apps/omarchy-
 | Apply Grafana credentials | `make deploy ARGS="--tags observability"` |
 | Give a service a database | Operate → **Add a database** (or `database.enabled: true`); created on merge |
 | Delete a service's database for good | set `database.enabled: false`, push, then `make database-drop APP=<group>/<name>` |
-| Test the golden path end to end | `make portal-e2e` (creates a public repo), then `make portal-e2e-clean NAME=e2e-…` |
+| Test the golden path end to end | `make portal-e2e` (creates a private repo), then `make portal-e2e-clean NAME=e2e-…` |
 | Check everything responds | `make verify` |
 | Stop it all (free RAM) | `make teardown` |
 | See what would change | `make check` |

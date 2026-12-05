@@ -92,8 +92,9 @@ spec:
       input:
         repoUrl: ${{ parameters.repoUrl }}
         description: ${{ parameters.description }}
-        # Public: free Actions minutes and the cluster pulls images without credentials
-        repoVisibility: public
+        # Private: the code stays in the organization; clusters pull its image
+        # with the registry-pull secret (see the handbook, Security model)
+        repoVisibility: private
         deleteBranchOnMerge: true
 
     # CD credentials before the first push, so the first CI run can deploy

@@ -44,6 +44,30 @@ outside in.
 > Argo CD needs to create namespaces and arbitrary kinds. The AppProjects are
 > what actually restrict each app.
 
+## Private repos
+
+Repos live in a GitHub organization and are private. Two GitHub Apps split
+the work, so each key can only do its own job:
+
+| App | Can do | Where its key is | If the key leaks |
+|---|---|---|---|
+| Portal App | Create repos, open pull requests, read code, set CI secrets, in the organization only | The portal's Secret, and Argo CD's (read access to Git) | Someone could act in the organization's repos |
+| GitOps App | Write to the platform repo only | Every service repo, as the CI secret `GITOPS_APP_PRIVATE_KEY` | Someone could commit to the platform repo, and every commit is attributed |
+
+That's why the GitOps App never gets more permissions: its key is in every
+service repo, so anyone who can edit a workflow there could use it.
+
+| Piece | How it reads private things |
+|---|---|
+| Argo CD | `repo-creds` Secret: the Portal App, for every repo under the organization's URL |
+| Clusters | Secret `registry-pull` (a classic token with only `read:packages`) in each namespace that runs ghcr.io images; charts always reference it |
+| Service CI | Calls the shared workflows in the portal repo, so that repo allows Actions access from the organization's repos |
+| You (`make deploy`) | Your `gh` login, through git's credential helper |
+
+Set up by the `repo_access` role. Each part is on only once its credentials
+file exists: `installationId` in the Portal App file, and
+`registry/pull.yaml` (username + token).
+
 ## Cluster / namespace
 
 | Control | Where | Why |

@@ -8,7 +8,7 @@ metadata:
 spec:
   type: team
   children: []
-  members: [sfy247]
+  members: [solutionforyou247]
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Group
@@ -22,8 +22,8 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
-  name: sfy247
+  name: solutionforyou247
 spec:
   profile:
-    displayName: sfy247
+    displayName: solutionforyou247
   memberOf: [platform-team]
